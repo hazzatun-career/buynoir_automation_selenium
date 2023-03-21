@@ -58,15 +58,15 @@ public class CategoryAdd {
 		WebElement cate_des1= driver.findElement(By.xpath("//iframe[@id='description_ifr']"));
 		cate_des1.sendKeys("Category1");
 		WebElement img=driver.findElement(By.xpath("//input[@id='9' and @name='image[image_1]']"));
-		img.sendKeys("C:\\Users\\BJIT\\Pictures\\1.jpg");
+		img.sendKeys("C:\\Users\\ROOTNEXT\\Pictures\\pic\\"+i+".jpg");
 		WebElement logo=driver.findElement(By.xpath("//input[@id='11' and @name='category_icon_path[image_1]']"));
-		logo.sendKeys("C:\\Users\\BJIT\\Pictures\\2.jpg");
+		logo.sendKeys("C:\\Users\\ROOTNEXT\\Pictures\\pic\\"+i+".jpg");
 		if(i==1) {
 		WebElement radio_button= driver.findElement(By.xpath("//input[@name='parent_id']"));
 		radio_button.click();
 		}
 		if(i==2) {
-		WebElement radio_button= driver.findElement(By.xpath("//span[contains(text(),'category one-"+(i-1)+"')]//preceding-sibling::input"));
+		WebElement radio_button= driver.findElement(By.xpath("//span[contains(text(),'category one-"+(i-1)+"')]/preceding-sibling::input"));
 		radio_button.click();
 		}
 		if(i==3) {
