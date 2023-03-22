@@ -9,8 +9,8 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.*;
 
 public class reg_admin {
-	public static int inc=58;
-	public static String inc_s="fiftyeight";
+	public static int inc=01;
+	public static String inc_s="buynoirtestone";
 	public static void main(String[] args) {
 		
 		  System.setProperty("webdriver.chrome.driver", "C:\\selenium_webdriver\\chromedriver_win32\\chromedriver.exe");
@@ -52,7 +52,7 @@ public class reg_admin {
 			
 			driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 			WebElement store_name= driver.findElement(By.xpath("//input[@placeholder='Store Name']"));
-			store_name.sendKeys("buynoirtest"+inc_s);
+			store_name.sendKeys(inc_s);
 			Select pro_cat= new Select(driver.findElement(By.xpath("//select[@name='productcategory']")));
 			pro_cat.selectByIndex(3);
 			WebElement new_old= driver.findElement(By.xpath("//label[normalize-space()='Just starting']"));

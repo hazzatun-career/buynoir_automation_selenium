@@ -22,7 +22,22 @@ public class simpleType {
 		login_admin.main(args);
 		WebDriver driver=login_admin.driver;
 		
-	
+		
+			driver.get("https://buynoirtest"+incs+".buynoir.co/admin/configuration/catalog/products");
+			WebElement add_file_size= driver.findElement(By.xpath("//label[normalize-space()='Allowed File Upload Size (in Kb)']/following-sibling::input"));
+			WebElement add_im_size= driver.findElement(By.xpath("//label[normalize-space()='Allowed Image Upload Size (in Kb)']/following-sibling::input"));
+			if(add_im_size.getAttribute("value").isEmpty()|| add_file_size.getAttribute("value").isEmpty()) {
+			WebElement openAtt= driver.findElement(By.xpath("//div[contains(text(),'Attribute')]"));
+			openAtt.click();
+			
+			add_im_size.sendKeys("50000");
+			
+			add_file_size.sendKeys("50000");
+			WebElement save_img_size = driver.findElement(By.xpath("//button[normalize-space()='Save']"));
+			save_img_size.submit();
+			}
+			
+			else {		
 		for(int i=1; i<9; i++) {
 			
 			driver.get("https://buynoirtest"+incs+".buynoir.co/admin/catalog/products");
@@ -168,6 +183,7 @@ public class simpleType {
 		//simple_inv2.sendKeys("20");			
 		//simple6-inventories no end
 		}
+		
 		//image add
 		WebElement simple_images = driver.findElement(By.xpath("//div[contains(text(),'Images')]"));
 		simple_images.click();
@@ -222,7 +238,7 @@ public class simpleType {
 
 		}
 		driver.close();
-
+			}
 	}
 
 }
