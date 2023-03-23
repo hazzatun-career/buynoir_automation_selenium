@@ -60,15 +60,15 @@ public class CategoryAdd {
 			logo.sendKeys("C:\\Users\\ROOTNEXT\\Pictures\\pic\\"+i+".jpg");
 			
 			if(i==1) {
-			WebElement radio_button1= driver.findElement(By.xpath("//span[contains(text(),'Root')]/preceding-sibling::input"));
+			WebElement radio_button1= driver.findElement(By.xpath("//span[contains(text(),'Root')]/preceding-sibling::input[@type='radio']"));
 			radio_button1.click();
 			}
 			else if(i==2) {
-			WebElement radio_button2= driver.findElement(By.xpath("//span[contains(text(),'category one-"+(i-1)+"')]/preceding-sibling::input"));
+			WebElement radio_button2= driver.findElement(By.xpath("//span[contains(text(),'category one-"+(i-1)+"')]/preceding-sibling::input[@type='radio']"));
 			radio_button2.click();
 			}
 			else if(i==3) {
-				WebElement radio_button3= driver.findElement(By.xpath("//span[contains(text(),'Root')]/preceding-sibling::input"));
+				WebElement radio_button3= driver.findElement(By.xpath("//span[contains(text(),'Root')]/preceding-sibling::input[@type='radio']"));
 			radio_button3.click();
 			}
 			//Select select_att= new Select(driver.findElement(By.xpath("//select[@name='attributes']")));
@@ -86,7 +86,8 @@ public class CategoryAdd {
 				WebElement unique_slug= driver.findElement(By.id("slug"));
 				String slug = "slug-" + new Random().nextInt(1000);
 				unique_slug.sendKeys(slug);
-
+				WebElement cate_des2= driver.findElement(By.xpath("//iframe[@id='description_ifr']"));
+				cate_des2.sendKeys("Category1");
 				WebElement save_Att2= driver.findElement(By.xpath("//button[normalize-space()='Save Category']"));
 				save_Att2.submit();	}
 		}

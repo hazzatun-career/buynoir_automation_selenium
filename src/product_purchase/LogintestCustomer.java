@@ -1,9 +1,13 @@
 package product_purchase;
 
+import java.util.concurrent.TimeUnit;
+
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import sell_pro_auth.reg_admin;
 
@@ -11,12 +15,12 @@ public class LogintestCustomer {
 	public static WebDriver driver;
 	public static String  inc_s= reg_admin.inc_s;
 	public static void main(String[] args) {
-		
+		String URL="https://buynoirtest"+inc_s+".buynoir.co/customer/login";
 		//int inc=21;
 		//String inc_s="twentyone";
 		
 		System.setProperty("webdriver.chrome.driver", "C:\\selenium_webdriver\\chromedriver_win32\\chromedriver.exe");		driver = new ChromeDriver();
-		driver.get("https://buynoirtest"+inc_s+".buynoir.co/customer/login");
+		driver.get(URL);
 		
 		//login
 		WebElement email= driver.findElement(By.xpath("//input[@name='email']"));
@@ -25,6 +29,22 @@ public class LogintestCustomer {
 		pass.sendKeys("12345678");
 		WebElement signin_submit= driver.findElement(By.xpath("//button[normalize-space()='Sign In']"));
 		signin_submit.click();
+		
+		//Alert alert = driver.switchTo().alert(); // switch to alert
+		//driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		//String alertMessage= driver.switchTo().alert().getText(); // capture alert message
+		//"Please check your credentials and try again."
+		//div[@class='alert-wrapper']
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		if(driver.getCurrentUrl().equals(URL)) {
+			SignuptestCustomer.main(args);
+			
+		}
+		else {
+			//driver.close();
+			
+		}
+		
 		//login end
 		
 		//logout

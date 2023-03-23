@@ -16,7 +16,7 @@ public class SignuptestCustomer {
 		//int inc=login_admin.inc;
 		String inc_s=reg_admin.inc_s;
 		int i=1;
-		
+		String URL="https://buynoirtest"+inc_s+".buynoir.co/customer/register";
 		
 		System.setProperty("webdriver.chrome.driver", "C:\\selenium_webdriver\\chromedriver_win32\\chromedriver.exe");		WebDriver driver = new ChromeDriver();
 		driver.get("https://buynoirtest"+inc_s+".buynoir.co/");
@@ -49,6 +49,15 @@ public class SignuptestCustomer {
 		WebElement signup_submit= driver.findElement(By.xpath("//button[normalize-space()='Register']"));
 		signup_submit.click();
 		
+		 if(driver.getCurrentUrl().equals(URL)) {
+		LogintestCustomer.main(args);
+		 }
+		 
+		 else {
+			 driver.close();
+		 }
+		 
+		 
 	}
 
 }
