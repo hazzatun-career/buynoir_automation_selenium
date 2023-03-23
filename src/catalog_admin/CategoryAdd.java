@@ -13,14 +13,14 @@ import sell_pro_auth.reg_admin;
 
 
 public class CategoryAdd {
-	public static int inc= login_admin.inc;
+	//public static int inc= login_admin.inc;
 	public static WebDriver driver=null;
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		
-		String URL="https://buynoirtest"+reg_admin.inc_s+".buynoir.co/admin/catalog/categories";
-		login_admin.main(args);
 		
+		login_admin.main(args);
+		String URL="https://"+login_admin.inc_s+".buynoir.co/admin/catalog/categories";
 		for(int i=1; i<4; i++) {
 			
 			
@@ -81,15 +81,17 @@ public class CategoryAdd {
 			String expectedUrl = driver.getCurrentUrl();
 			//Assert.assertTrue(expectedUrl.equals(URL));
 		//WebElement error_msg = driver.findElement(By.xpath("//span[contains(text(),'The slug has already been taken.')]"));
-		if(!expectedUrl.equals(URL)) {
-	
+		if(expectedUrl.equals(URL)) {
+
 				WebElement unique_slug= driver.findElement(By.id("slug"));
 				String slug = "slug-" + new Random().nextInt(1000);
 				unique_slug.sendKeys(slug);
 				WebElement cate_des2= driver.findElement(By.xpath("//iframe[@id='description_ifr']"));
 				cate_des2.sendKeys("Category1");
 				WebElement save_Att2= driver.findElement(By.xpath("//button[normalize-space()='Save Category']"));
-				save_Att2.submit();	}
+				save_Att2.submit();
+				
+			}
 		}
 
 

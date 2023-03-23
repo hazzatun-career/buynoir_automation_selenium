@@ -15,7 +15,7 @@ import sell_pro_auth.reg_admin;
 public class simpleType {
 
 	public static void main(String[] args) {
-		String incs=reg_admin.inc_s;
+		String incs=login_admin.inc_s;
 
 		
 		
@@ -23,7 +23,7 @@ public class simpleType {
 		WebDriver driver=login_admin.driver;
 		
 		
-			driver.get("https://buynoirtest"+incs+".buynoir.co/admin/configuration/catalog/products");
+			driver.get("https://"+incs+".buynoir.co/admin/configuration/catalog/products");
 			WebElement add_file_size= driver.findElement(By.xpath("//label[normalize-space()='Allowed File Upload Size (in Kb)']/following-sibling::input"));
 			WebElement add_im_size= driver.findElement(By.xpath("//label[normalize-space()='Allowed Image Upload Size (in Kb)']/following-sibling::input"));
 			if(add_im_size.getAttribute("value").isEmpty()|| add_file_size.getAttribute("value").isEmpty()) {
@@ -40,7 +40,7 @@ public class simpleType {
 			else {		
 		for(int i=1; i<9; i++) {
 			
-			driver.get("https://buynoirtest"+incs+".buynoir.co/admin/catalog/products");
+			driver.get("https://"+incs+".buynoir.co/admin/catalog/products");
 			String slug = "simple"+i+new Random().nextInt(1000);
 		
 			
@@ -60,7 +60,7 @@ public class simpleType {
 		simple_form.submit();
 		String expectedUrl = driver.getCurrentUrl();
 
-	if(expectedUrl.equals("https://buynoirtest"+incs+".buynoir.co/admin/catalog/products/create")) {
+	if(expectedUrl.equals("https://"+incs+".buynoir.co/admin/catalog/products/create")) {
 		WebElement simple_sku1= driver.findElement(By.xpath("//input[@id='sku']"));			
 			simple_sku1.sendKeys(slug);
 			WebElement simple_form1= driver.findElement(By.xpath("//button[normalize-space()='Next']"));

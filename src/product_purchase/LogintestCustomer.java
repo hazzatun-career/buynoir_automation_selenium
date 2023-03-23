@@ -9,13 +9,14 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import sell_pro_auth.login_admin;
 import sell_pro_auth.reg_admin;
 
 public class LogintestCustomer {
 	public static WebDriver driver;
-	public static String  inc_s= reg_admin.inc_s;
+	public static String  inc_s= login_admin.inc_s;
 	public static void main(String[] args) {
-		String URL="https://buynoirtest"+inc_s+".buynoir.co/customer/login";
+		String URL="https://"+inc_s+".buynoir.co/customer/login";
 		//int inc=21;
 		//String inc_s="twentyone";
 		

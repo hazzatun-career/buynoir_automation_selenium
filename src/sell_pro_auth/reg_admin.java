@@ -1,5 +1,10 @@
 package sell_pro_auth;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.Writer;
+import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.By;
@@ -9,10 +14,26 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.*;
 
 public class reg_admin {
-	public static int inc=01;
-	public static String inc_s="buynoirtestone";
+	 private static final Random random = new Random();
+
+	 public static String generateString(int length) {
+	        // Set allowed characters - Create new string to fill - Generate the string - Return string
+	        char[] chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
+	        StringBuilder sb = new StringBuilder();
+	        for (int i = 0; i < length; i++) {
+	            char c = chars[random.nextInt(chars.length)];
+	            sb.append(c);
+	        }
+	        return sb.toString();
+	    }
+	
+	//public static int inc=01;
+	//public static String inc_s="buynoirtestone";
+	public static String inc_s=generateString(5);
 	public static void main(String[] args) {
-		
+	   // String randomStr = RandomStringUtils.randomAlphabetic(20);
+
+		String pass="12345678";
 		  System.setProperty("webdriver.chrome.driver", "C:\\selenium_webdriver\\chromedriver_win32\\chromedriver.exe");
 			WebDriver driver = new ChromeDriver();
 			driver.get("https://buynoir.co/en");
@@ -31,10 +52,10 @@ public class reg_admin {
 			signup_admin.click();
 			
 			driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-			WebElement email= driver.findElement(By.xpath("//input[@placeholder='Email Address']"));
-			email.sendKeys("buynoirtest"+inc+"@yopmail.com");
-			WebElement pass= driver.findElement(By.xpath("//input[@placeholder='Password']"));
-			pass.sendKeys("12345678");
+			WebElement email_add= driver.findElement(By.xpath("//input[@placeholder='Email Address']"));
+			email_add.sendKeys(inc_s+"@yopmail.com");
+			WebElement passw= driver.findElement(By.xpath("//input[@placeholder='Password']"));
+			passw.sendKeys(pass);
 			WebElement conf_pass= driver.findElement(By.xpath("//input[@placeholder='Confirm Password']"));
 			conf_pass.sendKeys("12345678");
 			WebElement reg_step1= driver.findElement(By.xpath("//form[@data-vv-scope='step-one']//button[@class='btn default-btn']"));
@@ -62,6 +83,19 @@ public class reg_admin {
 			driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
 			WebElement reg_step3= driver.findElement(By.xpath("//button[normalize-space()='Create Store']"));
 			reg_step3.click();
+			
+			
+			
+			try (FileWriter fw = new FileWriter("C:\\selenium_webdriver\\email_list.txt", true);
+					 BufferedWriter bw = new BufferedWriter(fw)) {
+
+					bw.write("Email is:"+inc_s+"@yopmail.com---- and Password is:"+pass);
+					bw.newLine();   // add new line, System.lineSeparator()
+
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}   
 
 	}
 
